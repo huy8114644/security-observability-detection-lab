@@ -1,0 +1,15 @@
+[
+  {"timestamp":"2026-12-25T09:00:00Z","event_type":"authentication","service":"identity-api","actor":"unknown","source_ip":"198.51.100.24","action":"login","outcome":"failure","trace_id":"trace-auth-01"},
+  {"timestamp":"2026-12-25T09:00:30Z","event_type":"authentication","service":"identity-api","actor":"unknown","source_ip":"198.51.100.24","action":"login","outcome":"failure","trace_id":"trace-auth-02"},
+  {"timestamp":"2026-12-25T09:01:00Z","event_type":"authentication","service":"identity-api","actor":"unknown","source_ip":"198.51.100.24","action":"login","outcome":"failure","trace_id":"trace-auth-03"},
+  {"timestamp":"2026-12-25T09:01:30Z","event_type":"authentication","service":"identity-api","actor":"unknown","source_ip":"198.51.100.24","action":"login","outcome":"failure","trace_id":"trace-auth-04"},
+  {"timestamp":"2026-12-25T09:02:00Z","event_type":"authentication","service":"identity-api","actor":"unknown","source_ip":"198.51.100.24","action":"login","outcome":"failure","trace_id":"trace-auth-05"},
+  {"timestamp":"2026-12-25T09:03:00Z","event_type":"authorization","service":"order-api","actor":"deploy-bot","source_ip":"10.0.0.10","action":"admin.rotate_keys","outcome":"success","trace_id":"trace-admin-01","attributes":{"approved_change":false}},
+  {"timestamp":"2026-12-25T09:04:00Z","event_type":"policy","service":"order-api","actor":"checkout","source_ip":"10.0.0.20","action":"egress.database","outcome":"denied","trace_id":"trace-policy-01"},
+  {"timestamp":"2026-12-25T09:04:20Z","event_type":"policy","service":"order-api","actor":"checkout","source_ip":"10.0.0.20","action":"egress.database","outcome":"denied","trace_id":"trace-policy-02"},
+  {"timestamp":"2026-12-25T09:04:40Z","event_type":"policy","service":"order-api","actor":"checkout","source_ip":"10.0.0.20","action":"egress.database","outcome":"denied","trace_id":"trace-policy-03"},
+  {"timestamp":"2026-12-25T09:05:00Z","event_type":"application","service":"order-api","actor":"checkout","source_ip":"10.0.0.20","action":"request","outcome":"error","trace_id":"trace-error-01"},
+  {"timestamp":"2026-12-25T09:05:10Z","event_type":"application","service":"order-api","actor":"checkout","source_ip":"10.0.0.20","action":"request","outcome":"error","trace_id":"trace-error-02"},
+  {"timestamp":"2026-12-25T09:05:20Z","event_type":"application","service":"order-api","actor":"checkout","source_ip":"10.0.0.20","action":"request","outcome":"error","trace_id":"trace-error-03"},
+  {"timestamp":"2026-12-25T09:05:30Z","event_type":"application","service":"order-api","actor":"checkout","source_ip":"10.0.0.20","action":"request","outcome":"error","trace_id":"trace-error-04"}
+]

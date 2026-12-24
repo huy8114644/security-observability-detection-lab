@@ -1,0 +1,39 @@
+groups:
+  - name: security-detections
+    interval: 30s
+    rules:
+      - alert: FailedLoginBurst
+        expr: sum by (service, source_ip) (rate(security_authentication_failures_total[5m])) > 0.016
+        for: 2m
+        labels:
+          severity: high
+          detection_id: DET-AUTH-001
+        annotations:
+          summary: Failed login burst detected
+          evidence: Check the source_ip and trace_id fields in correlated logs.
+      - alert: UnapprovedPrivilegedAction
+        expr: increase(security_privileged_actions_unapproved_total[5m]) > 0
+        labels:
+          severity: critical
+          detection_id: DET-AUTHZ-002
+        annotations:
+          summary: Unapproved privileged action detected
+          evidence: Review the approved_change attribute and linked trace.
+      - alert: PolicyDenialCluster
+        expr: sum by (service) (increase(security_policy_denials_total[10m])) >= 3
+        for: 1m
+        labels:
+          severity: medium
+          detection_id: DET-POL-003
+        annotations:
+          summary: Policy denial cluster detected
+          evidence: Correlate denial logs by service and trace_id.
+      - alert: ApplicationErrorBudgetBurn
+        expr: sum by (service) (increase(http_server_errors_total[5m])) >= 4
+        for: 1m
+        labels:
+          severity: high
+          detection_id: DET-SLO-004
+        annotations:
+          summary: Application error budget burn detected
+          evidence: Follow the trace_id across logs and traces before remediation.

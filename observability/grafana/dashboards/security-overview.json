@@ -1,0 +1,16 @@
+{
+  "annotations": {"list": []},
+  "editable": false,
+  "graphTooltip": 1,
+  "panels": [
+    {"type":"timeseries","title":"Authentication failures","gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"expr":"sum(rate(security_authentication_failures_total[5m]))","legendFormat":"failures/sec"}]},
+    {"type":"timeseries","title":"Policy denials","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"sum(rate(security_policy_denials_total[5m]))","legendFormat":"denials/sec"}]},
+    {"type":"timeseries","title":"Application errors","gridPos":{"h":8,"w":12,"x":0,"y":8},"targets":[{"expr":"sum(rate(http_server_errors_total[5m]))","legendFormat":"errors/sec"}]},
+    {"type":"table","title":"Detection evidence","gridPos":{"h":8,"w":12,"x":12,"y":8},"targets":[{"expr":"ALERTS{alertstate=\"firing\"}","format":"table","legendFormat":"{{alertname}}"}]}
+  ],
+  "schemaVersion": 39,
+  "tags": ["security", "synthetic-lab"],
+  "title": "Security Observability Overview",
+  "timezone": "browser",
+  "version": 1
+}
